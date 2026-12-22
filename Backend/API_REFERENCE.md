@@ -70,6 +70,12 @@ Use the returned `accessToken` as the Bearer token. Login passwords are not retu
 
 Success response fields: `accessToken`, `tokenType`, `expiresIn`, `refreshToken`, `userId`, `email`, and `role`.
 
+### List Managers
+
+**GET** `/api/v1/admin/managers` — lists Auth users with the `MANAGER` role.
+
+Requires a Super Admin token. No request body. Returns the same user response shape as List Recruiters.
+
 ### List Recruiters
 
 **GET** `/api/v1/admin/recruiters` — lists Auth users with the `RECRUITER` role.

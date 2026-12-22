@@ -68,6 +68,25 @@
           ]
         },
         {
+          "name": "List Managers",
+          "response": [],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "type": "string",
+                  "value": "{{localAccessToken}}",
+                  "key": "token"
+                }
+              ]
+            },
+            "header": [],
+            "url": "{{localBaseUrl}}/api/v1/admin/managers",
+            "method": "GET"
+          }
+        },
+        {
           "name": "List Recruiters",
           "response": [],
           "request": {
@@ -820,6 +839,25 @@
               "listen": "test"
             }
           ]
+        },
+        {
+          "name": "List Managers",
+          "response": [],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "type": "string",
+                  "value": "{{liveAccessToken}}",
+                  "key": "token"
+                }
+              ]
+            },
+            "header": [],
+            "url": "{{liveBaseUrl}}/api/v1/admin/managers",
+            "method": "GET"
+          }
         },
         {
           "name": "List Recruiters",
