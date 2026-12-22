@@ -34,13 +34,13 @@ public class StoreRepository {
                 .getResultList();
     }
 
-    public boolean hasStoreCode(String storeCode) {
+    public Optional<StoreEntity> findByCodeForUpdate(String storeCode) {
         return persistence.get().createQuery(
-                "select count(s.id) from StoreEntity s where s.storeCode = :code", Long.class)
+                "select s from StoreEntity s where s.storeCode = :code", StoreEntity.class)
                 .setParameter("code", storeCode)
-                .getSingleResult() > 0;
+                .setLockMode(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE)
+                .getResultStream().findFirst();
     }
-
     public List<StoreEntity> listActiveForTeamLead(UUID teamLeadUserId) {
         return persistence.get().createQuery(
                 "select s from StoreEntity s, TeamLeadStoreAssignmentEntity a "

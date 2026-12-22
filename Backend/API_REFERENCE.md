@@ -136,7 +136,7 @@ All routes in this section require a Manager token. The Manager ID is taken from
 | POST | `/api/v1/manager/stores` | Creates a store owned by the caller. |
 | GET | `/api/v1/manager/stores/{storeId}` | Gets one store owned by the caller. |
 | PUT | `/api/v1/manager/stores/{storeId}` | Updates the store name and location. |
-| DELETE | `/api/v1/manager/stores/{storeId}` | Archives the store; it does not hard-delete it. Unassign its Team Leads first. |
+| DELETE | `/api/v1/manager/stores/{storeId}` | Archives the store; unassign its Team Leads first. An archived store code can be reused when creating a new store. |
 | GET | `/api/v1/manager/available-managers` | Lists Manager accounts for ownership transfer. |
 | PUT | `/api/v1/manager/stores/{storeId}/manager` | Transfers an owned store to another Manager. |
 
@@ -217,9 +217,12 @@ All routes require the signed-in Team Lead's token. Results are limited to that 
 |---|---|---|
 | GET | `/api/v1/team-lead/stores` | Lists stores currently assigned to the Team Lead. |
 | GET | `/api/v1/team-lead/recruiters` | Lists Recruiters currently assigned to the Team Lead. |
+| GET | `/api/v1/team-lead/stores/{storeId}/available-recruiters` | Lists unassigned Recruiters for a store assigned to the caller. |
+| GET | `/api/v1/team-lead/stores/{storeId}/recruiters` | Lists the caller's Recruiters for this store. |
+| POST | `/api/v1/team-lead/stores/{storeId}/recruiters` | Assigns an available Recruiter to the caller for this store. |
 | GET | `/api/v1/team-lead/recruiters/{recruiterId}/progress` | Views progress reports for an assigned Recruiter. |
 
-No request bodies are required for these calls.
+GET calls have no body. To assign a Recruiter, POST JSON containing `{"userId":"<recruiter-user-id>"}`. The store must be assigned to the signed-in Team Lead.
 
 ## Recruiter progress APIs
 

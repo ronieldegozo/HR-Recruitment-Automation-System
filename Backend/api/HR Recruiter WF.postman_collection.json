@@ -664,6 +664,78 @@
               "response": []
             },
             {
+              "name": "List Available Store Recruiters",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "type": "string",
+                      "value": "{{localTeamLeadAccessToken}}",
+                      "key": "token"
+                    }
+                  ]
+                },
+                "header": [],
+                "method": "GET",
+                "url": "{{localBaseUrl}}/api/v1/team-lead/stores/{{targetStoreId}}/available-recruiters"
+              },
+              "response": []
+            },
+            {
+              "name": "List Store Recruiters",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "type": "string",
+                      "value": "{{localTeamLeadAccessToken}}",
+                      "key": "token"
+                    }
+                  ]
+                },
+                "header": [],
+                "method": "GET",
+                "url": "{{localBaseUrl}}/api/v1/team-lead/stores/{{targetStoreId}}/recruiters"
+              },
+              "response": []
+            },
+            {
+              "name": "Assign Recruiter to My Store",
+              "request": {
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\"userId\":\"{{recruiterUserId}}\"}"
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "type": "string",
+                      "value": "{{localTeamLeadAccessToken}}",
+                      "key": "token"
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "type": "text",
+                    "value": "application/json",
+                    "key": "Content-Type"
+                  }
+                ],
+                "method": "POST",
+                "url": "{{localBaseUrl}}/api/v1/team-lead/stores/{{targetStoreId}}/recruiters"
+              },
+              "response": []
+            },
+            {
               "name": "List My Recruiters",
               "request": {
                 "auth": {
@@ -1452,6 +1524,78 @@
                 "header": [],
                 "method": "GET",
                 "url": "{{liveBaseUrl}}/api/v1/team-lead/stores"
+              },
+              "response": []
+            },
+            {
+              "name": "List Available Store Recruiters",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "type": "string",
+                      "value": "{{liveTeamLeadAccessToken}}",
+                      "key": "token"
+                    }
+                  ]
+                },
+                "header": [],
+                "method": "GET",
+                "url": "{{liveBaseUrl}}/api/v1/team-lead/stores/{{targetStoreId}}/available-recruiters"
+              },
+              "response": []
+            },
+            {
+              "name": "List Store Recruiters",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "type": "string",
+                      "value": "{{liveTeamLeadAccessToken}}",
+                      "key": "token"
+                    }
+                  ]
+                },
+                "header": [],
+                "method": "GET",
+                "url": "{{liveBaseUrl}}/api/v1/team-lead/stores/{{targetStoreId}}/recruiters"
+              },
+              "response": []
+            },
+            {
+              "name": "Assign Recruiter to My Store",
+              "request": {
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\"userId\":\"{{recruiterUserId}}\"}"
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "type": "string",
+                      "value": "{{liveTeamLeadAccessToken}}",
+                      "key": "token"
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "type": "text",
+                    "value": "application/json",
+                    "key": "Content-Type"
+                  }
+                ],
+                "method": "POST",
+                "url": "{{liveBaseUrl}}/api/v1/team-lead/stores/{{targetStoreId}}/recruiters"
               },
               "response": []
             },
