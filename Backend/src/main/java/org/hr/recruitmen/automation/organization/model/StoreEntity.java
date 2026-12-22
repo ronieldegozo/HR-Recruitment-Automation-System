@@ -18,7 +18,7 @@ public class StoreEntity {
     @Column(name = "manager_user_id", nullable = false)
     private UUID managerUserId;
 
-    @Column(name = "store_code", nullable = false, length = 32, unique = true)
+    @Column(name = "store_code", nullable = false, length = 32)
     private String storeCode;
 
     @Column(nullable = false, length = 120)
@@ -58,6 +58,12 @@ public class StoreEntity {
     public void transferTo(UUID managerUserId) {
         this.managerUserId = managerUserId;
         this.updatedAt = Instant.now();
+    }
+
+    public void releaseArchivedCode() {
+        if (!"ARCHIVED".equals(status)) throw new IllegalStateException("Only archived stores can release their code.");
+        storeCode = "!" + id.toString().replace("-", "").substring(1);
+        updatedAt = Instant.now();
     }
 
     public void archive() {

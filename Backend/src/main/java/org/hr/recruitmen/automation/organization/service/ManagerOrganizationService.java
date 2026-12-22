@@ -44,11 +44,16 @@ public class ManagerOrganizationService {
     @Transactional
     public StoreResponseDTO createStore(UUID managerId, CreateStoreRequest request) {
         String code = request.storeCode().trim().toUpperCase(Locale.ROOT);
-        if (storeRepository.hasStoreCode(code)) {
-            throw new AuthApiException(409, "A store with that store code already exists.");
-        }
-        StoreEntity store = new StoreEntity(managerId, code, request.name().trim(), clean(request.location()));
         try {
+            StoreEntity existing = storeRepository.findByCodeForUpdate(code).orElse(null);
+            if (existing != null) {
+                if (!"ARCHIVED".equals(existing.getStatus())) {
+                    throw new AuthApiException(409, "A store with that store code already exists.");
+                }
+                existing.releaseArchivedCode();
+                storeRepository.flush();
+            }
+            StoreEntity store = new StoreEntity(managerId, code, request.name().trim(), clean(request.location()));
             storeRepository.persist(store);
             storeRepository.flush();
             return StoreResponseDTO.from(store);

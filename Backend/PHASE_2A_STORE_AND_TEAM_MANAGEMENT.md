@@ -4,7 +4,7 @@
 
 ## Goal
 
-Let Managers manage their own stores and reporting assignments, and let Team Leads view their assigned stores, recruiters, and recruiter-submitted progress reports. This enhancement is separate from applicant records and does not modify the Phase 1 table or n8n workflow.
+Let Managers manage their own stores and reporting assignments, and let Team Leads manage recruiter assignments for their assigned stores and view recruiter-submitted progress reports. This enhancement is separate from applicant records and does not modify the Phase 1 table or n8n workflow.
 
 ## Role boundaries
 
@@ -12,7 +12,7 @@ Let Managers manage their own stores and reporting assignments, and let Team Lea
 | --- | --- |
 | `SUPER_ADMIN` | Creates accounts and assigns trusted roles through existing admin APIs. Does not make ordinary store assignments. |
 | `MANAGER` | Creates, reads, updates, and archives stores they own; assigns existing `TEAM_LEAD` and `RECRUITER` accounts in their store hierarchy. |
-| `TEAM_LEAD` | Views stores and recruiters currently assigned to them; views progress reports from those recruiters. |
+| `TEAM_LEAD` | Views assigned stores and recruiters, assigns available Recruiters to their own store teams, and views progress reports from assigned Recruiters. |
 | `RECRUITER` | Submits and views their own progress reports while they have an active Team Lead assignment. |
 
 The Manager's user ID comes from the verified access token; a request cannot choose another owner. Assignments validate the target user's trusted Supabase `app_metadata.role`. Recruiters have one active Team Lead reporting line. Once a user has active store/team links, the Super Admin account API requires those links to be removed before the account role can change or the account can be deleted. A Team Lead can be assigned to more than one store. All manager queries are scoped by the authenticated Manager's ID.
@@ -36,11 +36,13 @@ The Manager's user ID comes from the verified access token; a request cannot cho
 | DELETE | `/api/v1/manager/stores/{storeId}/team-leads/{teamLeadId}/recruiters/{recruiterId}` | Manager | Unassign a Recruiter |
 | GET | `/api/v1/team-lead/stores` | Team Lead | List currently assigned stores |
 | GET | `/api/v1/team-lead/recruiters` | Team Lead | List currently assigned Recruiters |
+| GET | `/api/v1/team-lead/stores/{storeId}/available-recruiters` | Team Lead | List unassigned Recruiters for an assigned store |
+| GET/POST | `/api/v1/team-lead/stores/{storeId}/recruiters` | Team Lead | List or assign Recruiters for an assigned store |
 | GET | `/api/v1/team-lead/recruiters/{recruiterId}/progress` | Team Lead | View that Recruiter's progress history |
 | GET | `/api/v1/recruiter/progress` | Recruiter | View own progress reports |
 | PUT | `/api/v1/recruiter/progress/{periodStart}` | Recruiter | Submit or update a self-reported period summary |
 
-Store deletion is an archive, not a hard delete. Assignment history is retained. Store ownership can be transferred by the current owner to another Manager; the new owner then controls that store and its assignment APIs. Existing Super Admin account-management routes remain protected by `SUPER_ADMIN`; the new routes are protected by their specific role.
+Store deletion is an archive, not a hard delete. Assignment history is retained. When a new store reuses an archived code, the archived record receives an internal code. Store ownership can be transferred by the current owner to another Manager; the new owner then controls that store and its assignment APIs. Existing Super Admin account-management routes remain protected by `SUPER_ADMIN`; the new routes are protected by their specific role.
 
 ## Progress data boundary
 
