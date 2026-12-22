@@ -68,6 +68,25 @@
           ]
         },
         {
+          "name": "List Users",
+          "response": [],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "type": "string",
+                  "value": "{{localAccessToken}}",
+                  "key": "token"
+                }
+              ]
+            },
+            "header": [],
+            "url": "{{localBaseUrl}}/api/v1/admin/users",
+            "method": "GET"
+          }
+        },
+        {
           "name": "List Managers",
           "response": [],
           "request": {
@@ -839,6 +858,25 @@
               "listen": "test"
             }
           ]
+        },
+        {
+          "name": "List Users",
+          "response": [],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "type": "string",
+                  "value": "{{liveAccessToken}}",
+                  "key": "token"
+                }
+              ]
+            },
+            "header": [],
+            "url": "{{liveBaseUrl}}/api/v1/admin/users",
+            "method": "GET"
+          }
         },
         {
           "name": "List Managers",
