@@ -60,7 +60,15 @@ public class SupabaseAuthService {
         return listUsersByRole(AppRole.RECRUITER);
     }
 
+    public List<UserResponseDTO> listUsers() {
+        return listUsersMatchingRole(null);
+    }
+
     public List<UserResponseDTO> listUsersByRole(AppRole expectedRole) {
+        return listUsersMatchingRole(expectedRole);
+    }
+
+    private List<UserResponseDTO> listUsersMatchingRole(AppRole expectedRole) {
         ensureAdminApiConfigured();
         try {
             List<UserResponseDTO> matchingUsers = new ArrayList<>();
@@ -74,7 +82,7 @@ public class SupabaseAuthService {
                     String role = user.appMetadata() == null
                             ? null
                             : (String) user.appMetadata().get("role");
-                    if (expectedRole == parseRole(role)) {
+                    if (expectedRole == null || expectedRole == parseRole(role)) {
                         matchingUsers.add(toResponse(user));
                     }
                 }

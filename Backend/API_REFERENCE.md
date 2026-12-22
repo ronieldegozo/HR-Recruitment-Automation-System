@@ -82,6 +82,12 @@ Requires a Super Admin token. No request body. Returns the same user response sh
 
 Requires a Super Admin token. No request body.
 
+### List Users
+
+**GET** `/api/v1/admin/users` — lists Supabase Auth accounts and their application roles.
+
+Requires a Super Admin token. No request body. Accounts without a recognized role have a null role.
+
 ### Create a user
 
 **POST** `/api/v1/admin/users` — creates a confirmed Auth user with the selected application role. Password must be 12–128 characters.
